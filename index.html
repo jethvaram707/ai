@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIR/DRAW — AI Draw-to-Life</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="stage">
+
+    <!-- Camera feed (mirrored, dimmed) -->
+    <video id="video" playsinline autoplay muted></video>
+
+    <!-- Hand skeleton + air-trail layer -->
+    <canvas id="trackCanvas"></canvas>
+
+    <!-- Recognized-shape animation layer -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Scanline / grid atmosphere -->
+    <div id="scanline"></div>
+    <div id="grid"></div>
+
+    <!-- HUD chrome -->
+    <div class="bracket tl"></div>
+    <div class="bracket tr"></div>
+    <div class="bracket bl"></div>
+    <div class="bracket br"></div>
+
+    <header id="hud-top">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">AIR<span class="accent">/</span>DRAW</span>
+      </div>
+      <div class="mode" id="modeIndicator">MODE — <span id="modeText">IDLE</span></div>
+    </header>
+
+    <div id="statusPanel">
+      <div id="statusLabel">SYSTEM STANDBY</div>
+      <div id="statusDetail">Enable camera to begin gesture capture</div>
+    </div>
+
+    <div id="detectBanner">
+      <div id="detectLabel">AI DETECTED</div>
+      <div id="detectName">—</div>
+    </div>
+
+    <footer id="hud-bottom">
+      <div class="legend">
+        <div class="legend-item"><span class="dot pinch"></span> Pinch thumb + index to draw</div>
+        <div class="legend-item"><span class="dot release"></span> Release to let the AI read your stroke</div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn primary">ENABLE CAMERA</button>
+        <button id="clearBtn" class="btn" disabled>CLEAR</button>
+        <select id="targetHint" class="btn select" disabled>
+          <option value="">any shape</option>
+          <option value="airplane">✈ airplane</option>
+          <option value="heart">❤ heart</option>
+          <option value="sun">☀ sun</option>
+          <option value="star">⭐ star</option>
+          <option value="circle">○ circle</option>
+        </select>
+      </div>
+    </footer>
+
+    <div id="permissionOverlay">
+      <div class="permission-card">
+        <div class="permission-mark">◆</div>
+        <h1>AIR / DRAW</h1>
+        <p>Draw shapes in the air with your fingertip. The recognizer reads your stroke and brings it to life —
+        an airplane takes flight, a heart starts pulsing, a sun ignites, a star bursts apart and reforms.</p>
+        <ul>
+          <li>01 — Grant camera access</li>
+          <li>02 — Hold your hand up, pinch thumb + index finger together</li>
+          <li>03 — Draw an airplane, heart, sun, star or circle in the air</li>
+          <li>04 — Release the pinch and watch it come alive</li>
+        </ul>
+        <button id="permissionBtn" class="btn primary large">ENABLE CAMERA</button>
+        <p class="fine">Runs entirely in your browser. No video leaves your device.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MediaPipe Hands (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <script src="js/recognizer.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
